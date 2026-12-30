@@ -41,7 +41,7 @@ audit: ## Look for known vulnerabilities in the locked dependencies
 	$(BIN)/pip-audit --disable-pip --require-hashes -r .venv/audit-all.txt $(SERVER_ONLY)
 
 demo: ## Build the GitHub Pages demo and serve it on http://127.0.0.1:8001
-	$(BIN)/python site/build.py
+	$(BIN)/python browser_demo/build.py
 	$(BIN)/python -m http.server -d dist 8001 --bind 127.0.0.1
 
 docker:
