@@ -124,8 +124,9 @@ def test_bad_model_settings_fail_at_startup(settings, monkeypatch, tmp_path, cha
 
 
 @pytest.mark.parametrize("provider", ["openai", "gemini", "ollama", "anthropic"])
-def test_health_names_the_model_but_not_the_key(settings, provider):
+def test_health_names_the_model_but_not_the_key(settings, monkeypatch, provider):
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "abc1234def")
     chosen = replace(settings, llm_provider=provider, llm_model="m", llm_api_key="sk-x")
     body = TestClient(create_app(chosen)).get("/healthz").json()
-    assert body == {"status": "ok", "provider": provider, "model": "m"}
+    assert body == {"status": "ok", "provider": provider, "model": "m", "version": "abc1234"}
     assert "sk-x" not in repr(chosen)
