@@ -8,7 +8,9 @@ Lightweight HR policy Q&A assistant - RAG + tool invocation, built to prove a pr
 
 **[Try the AI version](https://hr-policy-copilot.onrender.com)**. It writes answers and does the sums. It can take a minute to wake up, and your questions are sent to Groq, so leave out anything private.
 
-[![A question about maternity leave, answered with the policy clause beside it](docs/preview.png)](https://njeri-max.github.io/hr-policy-copilot/)
+[![Two questions answered by the app: paternity leave with its policy clause, and a hotel bill with the amount paid back](docs/demo.gif)](https://njeri-max.github.io/hr-policy-copilot/demo.mp4)
+
+**[Watch the full demo](https://njeri-max.github.io/hr-policy-copilot/demo.mp4)** (80 seconds, captions, no sound).
 
 The pattern is **cite, calculate, or hand over**. An HR assistant that guesses is worse than none, so every answer does one of three things:
 
