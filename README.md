@@ -4,7 +4,9 @@
 
 Lightweight HR policy Q&A assistant - RAG + tool invocation, built to prove a product pattern, not a demo.
 
-**[Try it in your browser](https://njeri-max.github.io/hr-policy-copilot/)**. No sign-up, and your questions stay on your device.
+**[Try it in your browser](https://njeri-max.github.io/hr-policy-copilot/)**. No sign-up, and your questions stay on your device. This version quotes policy without AI.
+
+**[Try the AI version](https://hr-policy-copilot.onrender.com)**. It writes answers and does the sums. It can take a minute to wake up, and your questions are sent to Groq, so leave out anything private.
 
 [![A question about maternity leave, answered with the policy clause beside it](docs/preview.png)](https://njeri-max.github.io/hr-policy-copilot/)
 
@@ -58,7 +60,7 @@ Policy text and code cannot drift apart. Each number a calculator uses is declar
 
 ## Answer quality
 
-`make eval` scores 60 questions, and CI fails if a score drops below its gate. Without AI:
+`make eval` scores 60 questions, plus 5 calculations when a model is used, and CI fails if a score drops below its gate. Without AI:
 
 | | Keyword search (default) | With embeddings |
 |---|---|---|

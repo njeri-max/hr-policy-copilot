@@ -16,7 +16,7 @@ Keep clause IDs stable, because people quote them. Give a new clause a new numbe
 
 ## Changing how questions are answered
 
-Add the question to `evals/questions.jsonl` first. `expect` lists the acceptable clauses, `[]` means no clause covers it, and `"sensitive"` means it must go straight to a person. Then run `make eval`.
+Add the question to `evals/questions.jsonl` first. `expect` lists the acceptable clauses, `[]` means no clause covers it, and `"sensitive"` means it must go straight to a person. For a sum, add `"tool"` with the calculator that should be used; these run only with a model. Then run `make eval`.
 
 The gates in `evals/run.py` stop quality from slipping. Raise them when a change improves the score. Lowering one needs a reason in the pull request.
 
