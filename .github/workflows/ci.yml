@@ -36,6 +36,7 @@ jobs:
       - run: uv run ruff check --output-format=github .
       - run: uv run ruff format --check .
       - run: uv run mypy
+      - run: python3 browser_demo/build.py
 
   test:
     name: Tests (Python ${{ matrix.python }})

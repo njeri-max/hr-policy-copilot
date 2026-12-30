@@ -110,6 +110,6 @@ Anyone who can open a public app can spend your model credit. `DAILY_AI_LIMIT` c
 | `app/gaps.py` | The policy gap log |
 | `evals/` | Questions, scoring and gates |
 | `frontend/` | The web page, with no build step |
-| `site/`, `app/browser.py` | The browser demo |
+| `browser_demo/`, `app/browser.py` | The browser demo |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to change a policy, a question or a calculator. [MIT licensed](LICENSE).
