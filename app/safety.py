@@ -28,6 +28,7 @@ def sensitive_topic(text: str) -> Sensitive | None:
 
 def redact(text: str) -> str:
     """Remove emails, links and long numbers. It cannot recognise people's names."""
-    text = re.sub(r"\S+@\S+", "[email]", text)
+    # Word by word, because a pattern like \S+@\S+ is slow on long runs without an @.
+    text = re.sub(r"\S+", lambda word: "[email]" if "@" in word[0] else word[0], text)
     text = re.sub(r"https?://\S+", "[link]", text)
     return re.sub(r"\+?\d(?:[\s().-]?\d){5,}", "[number]", text)
