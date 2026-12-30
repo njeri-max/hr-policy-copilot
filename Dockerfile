@@ -1,12 +1,12 @@
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 COPY --from=uv /uv /bin/uv
 WORKDIR /srv
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --compile-bytecode --link-mode copy
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 RUN useradd --system --uid 10001 app && install -d -o app /data
 WORKDIR /srv
 COPY --from=build /srv/.venv .venv
