@@ -227,7 +227,8 @@ TOOLS: dict[str, Tool] = {
     ),
     "check_expense": Tool(
         "Meal or hotel claim",
-        "Check a meal or hotel expense within Kenya against the policy limit.",
+        "Work out how much of a meal or hotel bill in Kenya is paid back, and how much is over "
+        "the limit, from the total and the number of days or nights.",
         ExpenseInput,
         check_expense,
     ),

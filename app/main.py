@@ -2,6 +2,7 @@
 
 import hmac
 import logging
+import os
 import time
 from collections import defaultdict, deque
 from collections.abc import Awaitable, Callable
@@ -78,7 +79,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/healthz")
     def health() -> dict[str, str]:
-        return {"status": "ok", "provider": settings.llm_provider, "model": settings.llm_model}
+        return {
+            "status": "ok",
+            "provider": settings.llm_provider,
+            "model": settings.llm_model,
+            "version": os.getenv("RENDER_GIT_COMMIT", "")[:7] or "local",
+        }
 
     @app.post("/api/ask", dependencies=[Depends(limit)])
     def ask(body: AskRequest) -> Answer:
