@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: hr-policy-copilot
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      # Render asks for these when you deploy. Use "none" as the provider to run without AI.
+      - key: LLM_PROVIDER
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: DAILY_AI_LIMIT
+        value: "200"
+      - key: HR_ADMIN_TOKEN
+        generateValue: true
+      # Render's proxy is the only way in, so its forwarded visitor address can be used.
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"

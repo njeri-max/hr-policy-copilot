@@ -1,0 +1,41 @@
+# Scores a real model. Manual only, because every run may cost money.
+name: Live eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Provider
+        type: choice
+        options: [openai, gemini, groq, mistral, openrouter, anthropic]
+        required: true
+      model:
+        description: Model name
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-eval
+
+jobs:
+  score:
+    name: Answer quality with AI
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: live-eval
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.13"
+      - run: uv sync --frozen
+      - run: uv run --no-sync python -m evals.run -v --engine ai
+        env:
+          LLM_PROVIDER: ${{ inputs.provider }}
+          LLM_MODEL: ${{ inputs.model }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
