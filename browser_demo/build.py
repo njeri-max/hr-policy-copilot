@@ -34,7 +34,8 @@ def main() -> None:
     shutil.rmtree(DIST, ignore_errors=True)
     shutil.copytree(ROOT / "frontend", DIST)
     shutil.copy(ROOT / "browser_demo" / "demo.js", DIST)
-    shutil.copy(ROOT / "docs" / "preview.png", DIST)
+    for name in ("preview.png", "demo.mp4"):
+        shutil.copy(ROOT / "docs" / name, DIST)
 
     page = (DIST / "index.html").read_text(encoding="utf-8")
     script = '  <script src="app.js" defer></script>\n'
