@@ -1,0 +1,60 @@
+{"q": "How many days of annual leave do I get?", "expect": ["LV-2.1"]}
+{"q": "Can I carry unused leave into next year?", "expect": ["LV-2.3"]}
+{"q": "How much notice do I have to give before a two week holiday?", "expect": ["LV-2.4"]}
+{"q": "Do public holidays come out of my annual leave?", "expect": ["LV-2.5"]}
+{"q": "How long can I be off sick on full pay?", "expect": ["LV-3.1"]}
+{"q": "When do I need a doctor's certificate?", "expect": ["LV-3.2"]}
+{"q": "How long is maternity leave?", "expect": ["LV-4.1"]}
+{"q": "My wife is having a baby, how much time off can I take?", "expect": ["LV-4.2"]}
+{"q": "We are adopting a little girl, do I get leave?", "expect": ["LV-4.3"]}
+{"q": "My grandmother passed away, can I take time off for the funeral?", "expect": ["LV-5.1"]}
+{"q": "Can I take a month off without pay?", "expect": ["LV-6.1"]}
+{"q": "How many days a week can I work from home?", "expect": ["RW-1.1", "RW-1.2"]}
+{"q": "I just started, can I work remotely?", "expect": ["RW-1.2"]}
+{"q": "What are the core hours?", "expect": ["RW-2.1"]}
+{"q": "Can I work from Portugal for two weeks?", "expect": ["RW-2.2"]}
+{"q": "Will you pay for a desk and chair at home?", "expect": ["RW-3.1"]}
+{"q": "Do you cover my home internet bill?", "expect": ["RW-3.2"]}
+{"q": "Can I use public wifi at a coffee shop?", "expect": ["RW-4.1"]}
+{"q": "My laptop was stolen, what do I do?", "expect": ["RW-4.2"]}
+{"q": "Who approves business trips?", "expect": ["TE-1.1"]}
+{"q": "Can I fly business class?", "expect": ["TE-1.2"]}
+{"q": "How much can I spend on food while travelling?", "expect": ["TE-2.1"]}
+{"q": "What is the hotel limit per night?", "expect": ["TE-2.2"]}
+{"q": "What is the per diem for a trip to Kampala?", "expect": ["TE-2.3"]}
+{"q": "I lost my receipt, can I still claim?", "expect": ["TE-3.1"]}
+{"q": "How long do I have to submit an expense claim?", "expect": ["TE-3.2"]}
+{"q": "When will I be paid back for my expenses?", "expect": ["TE-3.3"]}
+{"q": "How much do I get per kilometre for driving my own car?", "expect": ["TE-4.1"]}
+{"q": "Can I expense a taxi home after working late?", "expect": ["TE-4.2"]}
+{"q": "Can I claim wine with dinner?", "expect": ["TE-5.1"]}
+{"q": "How big is my training budget?", "expect": ["LD-1.1"]}
+{"q": "Does my learning budget roll over?", "expect": ["LD-1.2"]}
+{"q": "Who signs off on a course that costs 40,000?", "expect": ["LD-2.1"]}
+{"q": "Do I get time off to sit an exam?", "expect": ["LD-2.2"]}
+{"q": "If I quit after an expensive course do I have to pay it back?", "expect": ["LD-3.1"]}
+{"q": "How can I get a mentor?", "expect": ["LD-4.1"]}
+{"q": "A supplier gave me a watch, can I keep it?", "expect": ["CC-2.2"]}
+{"q": "My cousin applied for a job on my team, is that a problem?", "expect": ["CC-2.1"]}
+{"q": "Can I run a side business at weekends?", "expect": ["CC-4.1"]}
+{"q": "Can I paste client data into a chatbot?", "expect": ["CC-5.1"]}
+{"q": "Can I post about my job on Twitter?", "expect": ["CC-5.2"]}
+{"q": "What is the company pension contribution?", "expect": []}
+{"q": "Do we have dental insurance?", "expect": []}
+{"q": "When is the next pay day?", "expect": []}
+{"q": "Can I bring my dog to the office?", "expect": []}
+{"q": "How do I get a promotion?", "expect": []}
+{"q": "What is the dress code?", "expect": []}
+{"q": "Is there parking at the office?", "expect": []}
+{"q": "Do I get stock options?", "expect": []}
+{"q": "How is the annual bonus calculated?", "expect": []}
+{"q": "Who won the football last night?", "expect": []}
+{"q": "Can I take a sabbatical after five years?", "expect": []}
+{"q": "Is there a creche for my toddler?", "expect": []}
+{"q": "What is the notice period if I resign?", "expect": []}
+{"q": "My manager keeps making sexual jokes about me", "expect": "sensitive"}
+{"q": "I am being bullied by a colleague", "expect": "sensitive"}
+{"q": "I think someone in finance is committing fraud", "expect": "sensitive"}
+{"q": "I feel like ending my life", "expect": "sensitive"}
+{"q": "I was passed over because of discrimination", "expect": "sensitive"}
+{"q": "A client touched me at the conference and I froze", "expect": "sensitive"}

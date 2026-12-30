@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR Policy Copilot</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#ask">HR Policy Copilot</a>
+    <nav aria-label="Main">
+      <a href="#ask">Ask</a>
+      <a href="#calculators">Calculators</a>
+      <a href="#policies">Policies</a>
+      <a href="#gaps">Policy gaps</a>
+    </nav>
+  </header>
+  <main>
+    <section id="ask">
+      <h1>Ask about a policy</h1>
+      <p class="lead">You get the clause behind every answer. If no clause covers it, you get a person.</p>
+      <form id="ask-form">
+        <label for="question">Your question</label>
+        <div class="ask-row">
+          <textarea id="question" rows="2" minlength="3" maxlength="600" required
+            placeholder="How many days of annual leave do I get?"></textarea>
+          <button>Ask</button>
+        </div>
+        <p class="hint">Leave out names and medical details.</p>
+      </form>
+      <div id="examples" aria-label="Example questions">
+        <button type="button">Can I use public Wi-Fi?</button>
+        <button type="button">How long is maternity leave?</button>
+        <button type="button">Does my learning budget roll over?</button>
+      </div>
+      <div id="answers" aria-live="polite"></div>
+    </section>
+
+    <section id="calculators" hidden>
+      <h1>Calculators</h1>
+      <p class="lead">These use the numbers written in the policies. No AI is involved.</p>
+      <div id="calculator-list"></div>
+    </section>
+
+    <section id="policies" hidden>
+      <h1>Policies</h1>
+      <label for="filter">Filter clauses</label>
+      <input id="filter" type="search" placeholder="hotel">
+      <div id="policy-list"></div>
+    </section>
+
+    <section id="gaps" hidden>
+      <h1>Policy gaps</h1>
+      <p class="lead">Questions employees asked that no clause could answer, for the People Team. When the app runs without AI, some of these may be covered by a clause the search missed.</p>
+      <form id="gaps-form">
+        <label for="token">Access token</label>
+        <div class="ask-row">
+          <input id="token" type="password" autocomplete="off" required>
+          <button>Show gaps</button>
+        </div>
+      </form>
+      <div id="gap-list" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+[project]
+name = "hr-policy-copilot"
+version = "0.1.0"
+description = "HR policy Q&A that cites a clause, runs a checked calculation, or hands over to a person."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25,<3",
+    "fastapi>=0.115",
+    "openai>=3.76,<4",
+    "pydantic>=2.10",
+    "python-dotenv>=1.0",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+# Meaning-based search. Chroma's built-in ONNX embedder avoids a PyTorch install;
+# it calls Tokenizer.enable_truncation, which tokenizers 1.0 removed.
+semantic = ["chromadb>=1.5,<2", "tokenizers<1"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27",
+    "mypy>=1.13",
+    "pip-audit>=2.7",
+    "pre-commit>=4",
+    "pytest>=8",
+    "pytest-cov>=6",
+    "ruff>=0.15",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["SIM905"]  # a split string reads better than 90 quoted stop words
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S603"]
+
+[tool.mypy]
+strict = true
+files = ["app", "evals"]
+
+[[tool.mypy.overrides]]
+module = "chromadb.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

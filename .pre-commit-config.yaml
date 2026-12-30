@@ -1,0 +1,26 @@
+# Hooks use the locked tools in .venv, so they always match CI.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check
+        entry: .venv/bin/ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: .venv/bin/ruff format
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: .venv/bin/mypy
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: policies
+        name: policy text and numbers agree
+        entry: .venv/bin/python -c "from app.config import Settings; from app.policies import load_policies; load_policies(Settings().policy_dir)"
+        language: system
+        pass_filenames: false
+        files: ^data/policies/
