@@ -214,6 +214,19 @@ async function load(path, target, render) {
     $(target).replaceChildren(el("p", { className: "error", textContent: error.message }));
   }
 }
+const PROVIDER_NAMES = {
+  openai: "OpenAI", gemini: "Google Gemini", groq: "Groq", mistral: "Mistral",
+  openrouter: "OpenRouter", anthropic: "Anthropic",
+};
+if (!window.localApi) {
+  // Tell people before they type that a question may leave this server, and where it goes.
+  load("healthz", "ai-notice", ({ provider }) => {
+    if (provider === "none") return;
+    $("ai-notice").textContent = provider === "ollama"
+      ? "An AI model on this server helps answer."
+      : `Questions are sent to an AI model through ${PROVIDER_NAMES[provider] || "an outside service"}, so do not include anything private.`;
+  });
+}
 show();
 load("api/calculators", "calculator-list", (tools) => $("calculator-list").replaceChildren(...tools.map(calculatorView)));
 load("api/policies", "policy-list", (list) => { policies = list; renderPolicies(); });

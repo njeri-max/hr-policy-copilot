@@ -5,6 +5,7 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /healthz
+    autoDeployTrigger: checksPass # redeploy only when CI is green
     envVars:
       # Render asks for these when you deploy. Use "none" as the provider to run without AI.
       - key: LLM_PROVIDER
