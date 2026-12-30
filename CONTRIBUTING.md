@@ -32,6 +32,10 @@ If the service speaks OpenAI's chat format, add one line to `PROVIDERS` in `app/
 
 The demo loads `app/browser.py` and everything it imports, with only pydantic installed. Import other packages inside the function that needs them. `tests/test_browser.py` checks this.
 
+## What happens after a merge
+
+Merging to `main` updates the [browser demo](https://njeri-max.github.io/hr-policy-copilot/). Render updates the [AI version](https://hr-policy-copilot.onrender.com) once CI passes. To see which commit it is running, check `version` on its [health page](https://hr-policy-copilot.onrender.com/healthz).
+
 ## Releasing
 
 Update `version` in `pyproject.toml`, merge, then push a matching tag such as `v0.1.0`. The release workflow tests it, publishes the container to GHCR and creates a GitHub release.
