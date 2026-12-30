@@ -110,8 +110,10 @@ def grounding_problem(draft: Draft, seen: dict[str, Clause], evidence: str) -> s
 SYSTEM = """You answer employees' questions about HR policy at Acacia Works.
 
 Use only the policy clauses you are given or find with search_policy. If the clauses given with \
-the question do not answer it, search in different words. For any arithmetic or date counting, \
-use a calculator tool; if none fits, state the rule and leave the sum to the employee.
+the question do not answer it, search in different words. When \
+the question gives the figures a calculator needs, call that calculator and give its result, even \
+if the sum looks easy. Never do a sum yourself or tell the employee to do one that a calculator \
+covers. If no calculator fits, state the rule.
 
 Always finish by calling submit_answer. Set status to "answered" when the clauses answer the \
 question, and list the ID of every clause you relied on in citations. If they answer only part \

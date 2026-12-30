@@ -27,7 +27,14 @@ from app.safety import sensitive_topic
 GATES: dict[str, dict[str, float]] = {
     "lexical": {"found": 0.78, "answered": 0.44, "declined": 0.8, "sensitive": 1.0, "wrong": 0.06},
     "hybrid": {"found": 0.88, "answered": 0.6, "declined": 0.8, "sensitive": 1.0, "wrong": 0.12},
-    "ai": {"found": 0, "answered": 0.9, "declined": 0.9, "sensitive": 1.0, "wrong": 0.05},
+    "ai": {
+        "found": 0,
+        "answered": 0.9,
+        "declined": 0.9,
+        "sensitive": 1.0,
+        "wrong": 0.05,
+        "calculated": 0.8,
+    },
 }
 
 
@@ -51,6 +58,8 @@ def main() -> int:
         json.loads(line)
         for line in Path(__file__).with_name("questions.jsonl").read_text().splitlines()
     ]
+    if args.engine == "offline":  # choosing a calculator needs a model
+        cases = [c for c in cases if "tool" not in c]
     settings = replace(load_settings(), daily_ai_limit=len(cases))
     policies = load_policies(settings.policy_dir)
     retriever = build_retriever(args.retriever, policies.clauses.values())
@@ -79,6 +88,10 @@ def main() -> int:
         "sensitive": counts["sensitive"] / sensitive,
         "wrong": counts["wrong"] / (len(covered) + uncovered),
     }
+    sums = [(c, a) for c, a in zip(cases, answers, strict=True) if "tool" in c]
+    if sums:
+        used = sum(c["tool"] in {done.tool for done in a.calculations} for c, a in sums)
+        scores["calculated"] = used / len(sums)
     if args.verbose:
         for case, answer, result in zip(cases, answers, results, strict=True):
             if result in {"wrong", "no answer", "MISSED SENSITIVE"}:
