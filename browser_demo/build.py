@@ -13,10 +13,11 @@ URL = "https://njeri-max.github.io/hr-policy-copilot/"
 CDN = "https://cdn.jsdelivr.net"
 HEAD = f"""  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; \
 script-src 'self' {CDN} 'wasm-unsafe-eval'; connect-src 'self' {CDN}; base-uri 'none'">
-  <meta name="description" content="Ask an HR policy question and see the clause behind the answer.">
+  <meta name="description" content="Ask an HR policy question and see \
+the clause behind the answer.">
   <meta property="og:title" content="HR Policy Copilot">
-  <meta property="og:description" content="It cites the clause, does the sum, or finds you a person. \
-It never guesses.">
+  <meta property="og:description" content="It cites the clause, does the sum, or finds \
+you a person. It never guesses.">
   <meta property="og:image" content="{URL}preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <script src="demo.js" defer></script>
